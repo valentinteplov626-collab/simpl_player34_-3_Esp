@@ -377,7 +377,7 @@ body {
 .timeline-row span { white-space: nowrap; }
 .progress-bg { flex: 1; width: auto; height: 3px; background: #121314; }
 .progress-buffer { width: 32.692308%; background: #8d8d8d; transition: width 15s linear; }
-.progress-play { width: 32.692308%; background: #f32c43; }
+.progress-play { width: 7.905983%; background: #f32c43; }
 .progress-play::after { width: 13px; height: 13px; top: -5px; right: -6px; background: #fff; box-shadow: none; }
 .controls { margin-top: 5px; gap: clamp(15px, 4vw, 42px); color: #bcbcbc; font-size: clamp(11px, 1.6vw, 16px); padding: 0 8%; }
 .controls .ui-icon { width: 25px; height: 25px; }
@@ -424,6 +424,7 @@ body { height: auto; min-height: 100vh; min-height: 100svh; overflow: auto; padd
  .rating-count { flex: 1 1 auto; }
 }
 
+.player-action[data-action-label="favorites"] svg { color: #f32c43; }
 </style>
 </head>
 
@@ -453,7 +454,7 @@ body { height: auto; min-height: 100vh; min-height: 100svh; overflow: auto; padd
 
   <div class="player-interface">
     <div class="timeline-row">
-      <span>02:33</span>
+      <span>00:37</span>
       <div class="progress-bg">
         <div class="progress-buffer" id="buffer"></div>
         <div class="progress-play"></div>
