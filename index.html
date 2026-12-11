@@ -400,12 +400,37 @@ body {
   .country-flag { width: 16px; font-size: 13px; }
 }
 
+
+/* Actions sit inside the same click area as the player. */
+body { height: auto; min-height: 100vh; min-height: 100svh; overflow: auto; padding: 12px 0; box-sizing: border-box; }
+.video-container { aspect-ratio: auto; overflow: visible; border-radius: 0; background: transparent; }
+.video-viewport { position: relative; width: 100%; aspect-ratio: 1210 / 806; overflow: hidden; border-radius: 12px; background: #000; }
+.player-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-top: 12px; color: #ddd; font-family: sans-serif; font-size: 14px; }
+.player-action, .rating-count { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; box-sizing: border-box; }
+.player-action { flex: 1 1 auto; min-width: 0; max-width: 100%; padding: 10px 12px; border: 0; border-radius: 7px; background: #2b2b2b; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.player-action:hover { background: #373737; }
+.player-action:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.player-action svg { width: 21px; height: 21px; flex: 0 0 auto; fill: currentColor; }
+.player-action-label { overflow-wrap: anywhere; text-align: start; }
+.player-ratings { display: inline-flex; flex: 0 0 auto; align-items: stretch; overflow: hidden; border-radius: 7px; }
+.player-ratings .player-action { flex: 0 0 auto; width: 45px; border-radius: 0; padding: 10px; }
+.rating-count { background: #101010; padding: 0 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.action-comment-count { font-weight: 700; }
+@media (max-width: 480px) {
+ .video-viewport { border-radius: 8px; }
+ .player-actions { gap: 6px; padding: 0 8px; font-size: 12px; }
+ .player-action { flex-basis: calc(50% - 6px); padding: 9px 10px; }
+ .player-ratings { flex-basis: 100%; justify-content: center; }
+ .rating-count { flex: 1 1 auto; }
+}
+
 </style>
 </head>
 
 <body>
 
 <div class="video-container xh-fake-player">
+<div class="video-viewport">
 
 <div class="player-header"><div class="header-exit"><svg class="ui-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M21 5 10 16l11 11"/></svg><span>EXIT</span></div><div class="header-actions"><span class="country-flag" id="countryFlag" aria-label="Country">🌐</span><svg class="ui-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="24" cy="6" r="3"/><circle cx="7" cy="16" r="3"/><circle cx="24" cy="26" r="3"/><path d="m10 14 11-6M10 18l11 6"/></svg><svg class="ui-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z"/></svg><svg class="ui-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v19m-8-8 8 8 8-8M4 21v9h24v-9"/></svg><svg class="ui-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="1.5" fill="currentColor"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/><circle cx="16" cy="26" r="1.5" fill="currentColor"/></svg></div></div>
 
@@ -446,6 +471,19 @@ body {
     </div>
   </div>
 
+</div>
+
+<div class="player-actions" id="playerActions" role="group" aria-label="Video actions" lang="en">
+  <div class="player-ratings">
+    <button class="player-action" type="button" data-action-label="like" aria-label="Like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h4v11H2zM8 10l4-8c2 0 3 1 2 4l-1 3h6c2 0 3 2 2 4l-2 7c0 1-1 1-2 1H8z"/></svg></button>
+    <span class="rating-count">22 161 / 293</span>
+    <button class="player-action" type="button" data-action-label="dislike" aria-label="Dislike"><svg style="transform:rotate(180deg)" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h4v11H2zM8 10l4-8c2 0 3 1 2 4l-1 3h6c2 0 3 2 2 4l-2 7c0 1-1 1-2 1H8z"/></svg></button>
+  </div>
+  <button class="player-action" type="button" data-action-label="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-3 5 6-2 12 5c6-7 15 0 9 7z"/></svg><span class="player-action-label" data-action-text="favorites">Add to favorites</span></button>
+  <button class="player-action" type="button" data-action-label="comments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h16v12H7l-5 4zm18 5h2v15l-5-4h-7v-2h10z"/></svg><span class="player-action-label" data-action-text="comments">Comments</span><span class="action-comment-count">58</span></button>
+  <button class="player-action" type="button" data-action-label="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v10l3-3 3 3-8 8-8-8 3-3 3 3z"/><path d="M3 7h3v3H4v10h16V10h-2V7h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/></svg><span class="player-action-label" data-action-text="download">Download</span></button>
+  <button class="player-action" type="button" data-action-label="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 2 10 9-10 8v-5c-7 0-10 3-12 8C0 10 6 6 14 6z"/></svg><span class="player-action-label" data-action-text="share">Share</span></button>
+</div>
 </div>
 
 <script>
@@ -749,6 +787,403 @@ body {
   }, 5000);
 
 })();
+</script>
+
+<script>
+
+(function(){
+  const actions = document.getElementById("playerActions");
+  const labels = {
+  "en": [
+    "Add to favorites",
+    "Comments",
+    "Download",
+    "Share",
+    "Like",
+    "Dislike"
+  ],
+  "ru": [
+    "В избранное",
+    "Комментарии",
+    "Скачать",
+    "Поделиться",
+    "Нравится",
+    "Не нравится"
+  ],
+  "be": [
+    "У абранае",
+    "Каментарыі",
+    "Спампаваць",
+    "Падзяліцца",
+    "Падабаецца",
+    "Не падабаецца"
+  ],
+  "uk": [
+    "До обраного",
+    "Коментарі",
+    "Завантажити",
+    "Поділитися",
+    "Подобається",
+    "Не подобається"
+  ],
+  "es": [
+    "Añadir a favoritos",
+    "Comentarios",
+    "Descargar",
+    "Compartir",
+    "Me gusta",
+    "No me gusta"
+  ],
+  "ca": [
+    "Afegeix als preferits",
+    "Comentaris",
+    "Descarrega",
+    "Comparteix",
+    "M'agrada",
+    "No m'agrada"
+  ],
+  "pt": [
+    "Adicionar aos favoritos",
+    "Comentários",
+    "Baixar",
+    "Compartilhar",
+    "Gostei",
+    "Não gostei"
+  ],
+  "fr": [
+    "Ajouter aux favoris",
+    "Commentaires",
+    "Télécharger",
+    "Partager",
+    "J’aime",
+    "Je n’aime pas"
+  ],
+  "de": [
+    "Zu Favoriten",
+    "Kommentare",
+    "Herunterladen",
+    "Teilen",
+    "Gefällt mir",
+    "Gefällt mir nicht"
+  ],
+  "it": [
+    "Aggiungi ai preferiti",
+    "Commenti",
+    "Scarica",
+    "Condividi",
+    "Mi piace",
+    "Non mi piace"
+  ],
+  "nl": [
+    "Toevoegen aan favorieten",
+    "Reacties",
+    "Downloaden",
+    "Delen",
+    "Vind ik leuk",
+    "Vind ik niet leuk"
+  ],
+  "pl": [
+    "Dodaj do ulubionych",
+    "Komentarze",
+    "Pobierz",
+    "Udostępnij",
+    "Lubię to",
+    "Nie lubię"
+  ],
+  "cs": [
+    "Přidat k oblíbeným",
+    "Komentáře",
+    "Stáhnout",
+    "Sdílet",
+    "To se mi líbí",
+    "To se mi nelíbí"
+  ],
+  "sk": [
+    "Pridať k obľúbeným",
+    "Komentáre",
+    "Stiahnuť",
+    "Zdieľať",
+    "Páči sa mi",
+    "Nepáči sa mi"
+  ],
+  "ro": [
+    "Adaugă la favorite",
+    "Comentarii",
+    "Descarcă",
+    "Distribuie",
+    "Îmi place",
+    "Nu îmi place"
+  ],
+  "hu": [
+    "Kedvencekhez",
+    "Hozzászólások",
+    "Letöltés",
+    "Megosztás",
+    "Tetszik",
+    "Nem tetszik"
+  ],
+  "tr": [
+    "Favorilere ekle",
+    "Yorumlar",
+    "İndir",
+    "Paylaş",
+    "Beğen",
+    "Beğenme"
+  ],
+  "sv": [
+    "Lägg till i favoriter",
+    "Kommentarer",
+    "Ladda ner",
+    "Dela",
+    "Gilla",
+    "Ogilla"
+  ],
+  "no": [
+    "Legg til i favoritter",
+    "Kommentarer",
+    "Last ned",
+    "Del",
+    "Liker",
+    "Liker ikke"
+  ],
+  "da": [
+    "Føj til favoritter",
+    "Kommentarer",
+    "Download",
+    "Del",
+    "Synes godt om",
+    "Synes ikke godt om"
+  ],
+  "fi": [
+    "Lisää suosikkeihin",
+    "Kommentit",
+    "Lataa",
+    "Jaa",
+    "Tykkää",
+    "En tykkää"
+  ],
+  "el": [
+    "Στα αγαπημένα",
+    "Σχόλια",
+    "Λήψη",
+    "Κοινοποίηση",
+    "Μου αρέσει",
+    "Δεν μου αρέσει"
+  ],
+  "bg": [
+    "Добави в любими",
+    "Коментари",
+    "Изтегли",
+    "Сподели",
+    "Харесвам",
+    "Не харесвам"
+  ],
+  "hr": [
+    "Dodaj u favorite",
+    "Komentari",
+    "Preuzmi",
+    "Podijeli",
+    "Sviđa mi se",
+    "Ne sviđa mi se"
+  ],
+  "sl": [
+    "Dodaj med priljubljene",
+    "Komentarji",
+    "Prenesi",
+    "Deli",
+    "Všeč mi je",
+    "Ni mi všeč"
+  ],
+  "sr": [
+    "Додај у омиљене",
+    "Коментари",
+    "Преузми",
+    "Подели",
+    "Свиђа ми се",
+    "Не свиђа ми се"
+  ],
+  "et": [
+    "Lisa lemmikutesse",
+    "Kommentaarid",
+    "Laadi alla",
+    "Jaga",
+    "Meeldib",
+    "Ei meeldi"
+  ],
+  "lv": [
+    "Pievienot izlasei",
+    "Komentāri",
+    "Lejupielādēt",
+    "Dalīties",
+    "Patīk",
+    "Nepatīk"
+  ],
+  "lt": [
+    "Į mėgstamiausius",
+    "Komentarai",
+    "Atsisiųsti",
+    "Bendrinti",
+    "Patinka",
+    "Nepatinka"
+  ],
+  "ar": [
+    "إضافة إلى المفضلة",
+    "التعليقات",
+    "تنزيل",
+    "مشاركة",
+    "أعجبني",
+    "لم يعجبني"
+  ],
+  "he": [
+    "הוספה למועדפים",
+    "תגובות",
+    "הורדה",
+    "שיתוף",
+    "אהבתי",
+    "לא אהבתי"
+  ],
+  "bn": [
+    "পছন্দের তালিকায় যোগ করুন",
+    "মন্তব্য",
+    "ডাউনলোড",
+    "শেয়ার করুন",
+    "ভালো লেগেছে",
+    "ভালো লাগেনি"
+  ],
+  "ms": [
+    "Tambah ke kegemaran",
+    "Komen",
+    "Muat turun",
+    "Kongsi",
+    "Suka",
+    "Tidak suka"
+  ],
+  "fil": [
+    "Idagdag sa mga paborito",
+    "Mga komento",
+    "I-download",
+    "Ibahagi",
+    "Gusto",
+    "Hindi gusto"
+  ],
+  "ta": [
+    "பிடித்தவற்றில் சேர்",
+    "கருத்துகள்",
+    "பதிவிறக்கு",
+    "பகிர்",
+    "விருப்பம்",
+    "விருப்பமில்லை"
+  ],
+  "te": [
+    "ఇష్టమైన వాటికి జోడించు",
+    "వ్యాఖ్యలు",
+    "డౌన్‌లోడ్",
+    "షేర్ చేయండి",
+    "ఇష్టం",
+    "ఇష్టం లేదు"
+  ],
+  "sw": [
+    "Ongeza kwenye vipendwa",
+    "Maoni",
+    "Pakua",
+    "Shiriki",
+    "Penda",
+    "Sipendi"
+  ],
+  "hi": [
+    "पसंदीदा में जोड़ें",
+    "टिप्पणियाँ",
+    "डाउनलोड",
+    "शेयर करें",
+    "पसंद",
+    "नापसंद"
+  ],
+  "ur": [
+    "پسندیدہ میں شامل کریں",
+    "تبصرے",
+    "ڈاؤن لوڈ",
+    "شیئر کریں",
+    "پسند",
+    "ناپسند"
+  ],
+  "id": [
+    "Tambahkan ke favorit",
+    "Komentar",
+    "Unduh",
+    "Bagikan",
+    "Suka",
+    "Tidak suka"
+  ],
+  "th": [
+    "เพิ่มในรายการโปรด",
+    "ความคิดเห็น",
+    "ดาวน์โหลด",
+    "แชร์",
+    "ถูกใจ",
+    "ไม่ถูกใจ"
+  ],
+  "vi": [
+    "Thêm vào yêu thích",
+    "Bình luận",
+    "Tải xuống",
+    "Chia sẻ",
+    "Thích",
+    "Không thích"
+  ],
+  "ja": [
+    "お気に入りに追加",
+    "コメント",
+    "ダウンロード",
+    "共有",
+    "高評価",
+    "低評価"
+  ],
+  "ko": [
+    "즐겨찾기 추가",
+    "댓글",
+    "다운로드",
+    "공유",
+    "좋아요",
+    "싫어요"
+  ],
+  "zh": [
+    "加入收藏",
+    "评论",
+    "下载",
+    "分享",
+    "赞",
+    "踩"
+  ]
+};
+  const aliases = { tl: "fil", nb: "no", nn: "no", iw: "he" };
+  const languages = Array.isArray(navigator.languages) ? navigator.languages.slice() : [];
+  if (navigator.language) languages.push(navigator.language);
+  let language = "en";
+  for (const locale of languages) {
+    if (typeof locale !== "string") continue;
+    const base = locale.toLowerCase().split(/[-_]/)[0];
+    const candidate = aliases[base] || base;
+    if (Object.prototype.hasOwnProperty.call(labels, candidate)) {
+      language = candidate;
+      break;
+    }
+  }
+  const text = labels[language] || labels.en;
+  const keys = ["favorites", "comments", "download", "share", "like", "dislike"];
+  actions.lang = language;
+  actions.dir = ["ar", "he", "ur"].includes(language) ? "rtl" : "ltr";
+  keys.forEach(function(key, index){
+    actions.querySelectorAll('[data-action-text="' + key + '"]').forEach(function(node){
+      node.textContent = text[index];
+    });
+    actions.querySelectorAll('[data-action-label="' + key + '"]').forEach(function(button){
+      button.setAttribute("aria-label", text[index]);
+    });
+  });
+  // No click interception: native button clicks bubble to the existing
+  // .xh-fake-player area, including clicks on icons and labels.
+})();
+
 </script>
 
 <script defer src="./assets/scripts/common.js"></script>
